@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Care Message</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .icon:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .message {
+            font-size: 20px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .interactive-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            font-style: italic;
+            color: #444;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quote-box.show {
+            display: block;
+        }
+
+        .hearts {
+            position: fixed;
+            pointer-events: none;
+            font-size: 30px;
+            animation: rise 3s ease-out forwards;
+        }
+
+        @keyframes rise {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) scale(1.5);
+            }
+        }
+
+        .counter {
+            font-size: 18px;
+            color: #667eea;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        .mood-selector {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .mood {
+            font-size: 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            padding: 10px;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .mood:hover {
+            transform: scale(1.3);
+        }
+
+        .response-message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #764ba2;
+            font-weight: 600;
+            min-height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <div class="icon" id="mainIcon" onclick="changeIcon()">💝</div>
+            <h1>Take Care!</h1>
+            <p class="message">
+                Remember to be kind to yourself today, you are beautiful baby with or without hair wash. You deserve all the love, rest, and happiness in the world. 
+                Take a moment to breathe, smile, and know that you look equally beautiful with  oily hair as well.✨
+            </p>
+
+            <div class="interactive-buttons">
+                <button class="btn" onclick="showQuote()">Get Inspiration</button>
+                <button class="btn" onclick="sendLove()">Send Love 💕</button>
+                <button class="btn" onclick="celebrate()">Celebrate! 🎉</button>
+            </div>
+
+            <div class="quote-box" id="quoteBox"></div>
+
+            <div class="counter" id="loveCounter">Love sent: 0 times</div>
+
+            <div class="mood-selector">
+                <div class="mood" onclick="selectMood('😊', 'That\'s wonderful! Sarthak is happy if you are happy')">😊</div>
+                <div class="mood" onclick="selectMood('😌', 'Aww! Tight Hug and Kisses from Sarthak')">😌</div>
+                <div class="mood" onclick="selectMood('😔', 'Olele..Baby is not feeling good , remember someone is here who loves you , Sarthak is one can call away')">😔</div>
+                <div class="mood" onclick="selectMood('💪', 'Strong Girl , That's like a good girl.')">💪</div>
+                <div class="mood" onclick="selectMood('🌟', 'I miss you & I love you')">🌟</div>
+            </div>
+
+            <div class="response-message" id="responseMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        const quotes = [
+            "Life is beautiful with Sarthak",
+            "You know I care for you.",
+            "Life is beautiful with Sarthak , even more beautiful when pallavi is with him",
+        ];
+
+        const icons = ['💝', '💖', '💗', '💓', '💕', '❤️', '🌸', '🌺', '🌼', '🌻'];
+        let loveCount = 0;
+        let currentIconIndex = 0;
+
+        function showQuote() {
+            const quoteBox = document.getElementById('quoteBox');
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            quoteBox.textContent = `"${randomQuote}"`;
+            quoteBox.classList.add('show');
+            
+            setTimeout(() => {
+                quoteBox.classList.remove('show');
+            }, 5000);
+        }
+
+        function sendLove() {
+            loveCount = (loveCount+1)*2;
+            document.getElementById('loveCounter').textContent = `Love sent: ${loveCount} times`;
+            createHeart();
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.textContent = '❤️';
+            heart.className = 'hearts';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = window.innerHeight + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+
+        function celebrate() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createConfetti();
+                }, i * 100);
+            }
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            const emojis = ['🎉', '✨', '🌟', '⭐', '💫', '🎊'];
+            confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            confetti.className = 'hearts';
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.top = window.innerHeight + 'px';
+            document.body.appendChild(confetti);
+
+            setTimeout(() => {
+                confetti.remove();
+            }, 3000);
+        }
+
+        function changeIcon() {
+            currentIconIndex = (currentIconIndex + 1) % icons.length;
+            document.getElementById('mainIcon').textContent = icons[currentIconIndex];
+        }
+
+        function selectMood(emoji, message) {
+            document.getElementById('responseMessage').textContent = message;
+            document.getElementById('mainIcon').textContent = emoji;
+        }
+    </script>
+</body>
+</html>
